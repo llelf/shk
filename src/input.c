@@ -59,6 +59,8 @@ typedef struct {
 
 static InputHub g_in;
 
+static void raw_off();
+
 static int q_empty(void) { return g_in.qh == g_in.qt; }
 
 static int q_full(void) { return ((g_in.qt + 1) % INPUT_QCAP) == g_in.qh; }
@@ -113,6 +115,7 @@ void input_hub_init(void) {
     static int done;
     if (done) return;
     done = 1;
+    atexit(raw_off);
     memset(&g_in, 0, sizeof g_in);
     g_in.hz = 60;
     qwerty_build();
